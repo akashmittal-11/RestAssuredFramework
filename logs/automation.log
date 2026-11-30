@@ -25,3 +25,23 @@
 2026-11-30 12:40:38.730 [main] INFO  UserTest - *********** User Created ***********
 2026-11-30 12:40:54.700 [main] INFO  UserTest - *********** Creating User ***********
 2026-11-30 12:40:58.059 [main] INFO  UserTest - *********** User Created ***********
+2026-11-30 15:25:25.773 [main] INFO  UserTest2 - *********** Creating User ***********
+2026-11-30 15:25:29.533 [main] INFO  UserTest2 - *********** User Created ***********
+2026-11-30 15:25:29.541 [main] INFO  UserTest2 - *********** Getting User Details ***********
+2026-11-30 15:25:31.027 [main] INFO  UserTest2 - *********** Fetched User ***********
+2026-11-30 15:25:31.030 [main] INFO  UserTest2 - *********** Updating User ***********
+2026-11-30 15:25:32.488 [main] INFO  UserTest2 - *********** User is updated ***********
+2026-11-30 15:25:32.493 [main] INFO  UserTest2 - *********** Deleting User ***********
+2026-11-30 15:25:33.889 [main] INFO  UserTest2 - *********** User is Deleted ***********
+2026-11-30 15:26:51.825 [main] INFO  UserTest2 - *********** Creating User ***********
+2026-11-30 15:26:55.358 [main] INFO  UserTest2 - *********** User Created ***********
+2026-11-30 15:26:55.366 [main] INFO  UserTest2 - *********** Getting User Details ***********
+2026-11-30 15:26:56.889 [main] INFO  UserTest2 - *********** Fetched User ***********
+2026-11-30 15:26:56.895 [main] INFO  UserTest2 - *********** Updating User ***********
+2026-11-30 15:26:58.391 [main] INFO  UserTest2 - *********** User is updated ***********
+2026-11-30 15:26:58.395 [main] INFO  UserTest2 - *********** Deleting User ***********
+2026-11-30 15:26:59.877 [main] INFO  UserTest2 - *********** User is Deleted ***********
+2026-11-30 15:26:59.884 [main] INFO  UserTest2 - *********** Creating User ***********
+2026-11-30 15:27:01.340 [main] INFO  UserTest2 - *********** User Created ***********
+2026-11-30 15:27:10.655 [main] INFO  UserTest2 - *********** Creating User ***********
+2026-11-30 15:27:12.066 [main] INFO  UserTest2 - *********** User Created ***********

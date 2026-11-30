@@ -178,5 +178,17 @@ public class UserTest {
 			
 		}
 	}
+	
+	@Test(priority=9)
+	void loginUser() {
+		String username =  fake.name().username();
+		String password = fake.internet().password();
+		Response res = UserEndpoints.loginUser(username,password);
+		Assert.assertEquals(res.getStatusCode(), 200);
+		String msg = res.jsonPath().getString("message");
+		Assert.assertTrue(msg.contains("logged in user session"));
+	}
+	
+	
 
 }

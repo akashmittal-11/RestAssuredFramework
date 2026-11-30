@@ -27,6 +27,8 @@ public class Routes {
 
 	public static String delete_url = base_url + "/user/{username}";
 	
+	public static String get_login_url = base_url + "/user/login";
+	
 	// Pet Module
 	// Store Module
 	

@@ -85,6 +85,18 @@ public static Response createUserWithList(java.util.List<User> payloads) {
 		return res;
 	}
 	
+	public static Response loginUser(String username, String password) {
+
+		Response res =  given()
+			.queryParam("username", username)
+			.queryParam("password", password)
+
+		.when()
+			.get(Routes.get_login_url);
+		
+		return res;
+	}
+	
 	
 
 }
