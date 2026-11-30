@@ -17,6 +17,10 @@ public class Routes {
 	
 	public static String post_url =   base_url + "/user";
 	
+	public static String list_post_url = base_url + "/user/createWithList";
+	
+	public static String array_post_url = base_url + "/user/createWithArray";
+	
 	public static String get_url =    base_url + "/user/{username}";
 	
 	public static String put_url =    base_url + "/user/{username}";

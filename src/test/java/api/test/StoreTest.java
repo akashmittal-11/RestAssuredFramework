@@ -14,7 +14,7 @@ import io.restassured.response.Response;
 
 public class StoreTest {
 	
-	static Store storePayloads = new Store();
+	Store storePayloads = new Store();
 	Faker fake = new Faker();
 	
 	@BeforeClass
@@ -38,7 +38,7 @@ public class StoreTest {
 	}
 	
 	@Test(priority=1)
-	public static void createStore() {
+	public void createStore() {
 		
 		Response res = StoreEndpoints.createStore(storePayloads);
 		

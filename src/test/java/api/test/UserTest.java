@@ -2,10 +2,12 @@ package api.test;
 
 import static org.testng.Assert.assertEquals;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.testng.Assert;
-import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import com.github.javafaker.Faker;
@@ -16,12 +18,12 @@ import io.restassured.response.Response;
 
 public class UserTest {
 	
-	User userPayloads = new User();
 	Faker fake = new Faker();
 	public Logger logger;
 
-	@BeforeClass
-	public void setup() {
+	User userPayloads = new User();
+	
+	public User setup() {
 		
 		int id = fake.idNumber().hashCode();
 		String username = fake.name().username();
@@ -45,13 +47,17 @@ public class UserTest {
 		
 		logger = LogManager.getLogger(UserTest.class);
 		
+		return userPayloads;
+		
 	}
 	
 	@Test(priority=1)
 	void createUser() {
 		
+		User userPayLoads = setup();
+		
 		logger.info("*********** Creating User ***********");
-        Response res = UserEndpoints.createUser(userPayloads);
+        Response res = UserEndpoints.createUser(userPayLoads);
 		
 		res.then().log().all();
 		int code = res.getStatusCode();
@@ -63,7 +69,7 @@ public class UserTest {
 	
 	@Test(priority=2)
 	void getTestUser() {
-		
+
 		logger.info("*********** Getting User Details ***********");
 
 		Response res = UserEndpoints.getUser(this.userPayloads.getUsername());
@@ -103,6 +109,74 @@ public class UserTest {
 		Assert.assertEquals(res.getStatusCode(), 200);
 		logger.info("*********** User is Deleted ***********");
 
+	}
+	
+	List<User> usersList = new ArrayList<User>();
+
+	@Test(priority=5)
+	void createUserWithList() {	
+				
+		for(int i = 0; i<=5;i++) {
+			
+			User user = setup();
+			usersList.add(user);
+		}
+		
+		logger.info("*********** Creating User ***********");
+        Response res = UserEndpoints.createUserWithList(usersList);
+		
+		res.then().log().body();
+		int code = res.getStatusCode();
+		assertEquals(code, 200);
+		logger.info("*********** User Created ***********");
+	}
+	
+	@Test(priority=6,dependsOnMethods = "createUserWithList")
+	void getUsersList() {
+		
+		for(User user:usersList) {
+			
+			Response res = UserEndpoints.getUser(user.getUsername());
+			
+			Assert.assertEquals(res.getStatusCode(), 200);
+			
+			Assert.assertEquals(res.jsonPath().getString("username"), user.getUsername());
+			
+		}
+	}
+	
+	User[]usersArray = new User[5];
+
+	@Test(priority=7)
+	void createUserWithArray() {
+				
+		for(int i = 0; i<usersArray.length;i++) {
+			
+			User user = setup();
+			usersArray[i] = user;
+		}
+		
+		logger.info("*********** Creating User ***********");
+        Response res = UserEndpoints.createUserWithArray(usersArray);
+		
+		res.then().log().body();
+		int code = res.getStatusCode();
+		assertEquals(code, 200);
+		logger.info("*********** User Created ***********");
+	}
+	
+	@Test(priority=8,dependsOnMethods = "createUserWithArray")
+	void getUsersArrayList() {
+		
+		for(User user:usersArray) {
+			
+			Response res = UserEndpoints.getUser(user.getUsername());
+			
+			Assert.assertEquals(res.getStatusCode(), 200);
+			
+			Assert.assertEquals(res.jsonPath().getString("username"), user.getUsername());
+			
+		}
 	}
 
 }

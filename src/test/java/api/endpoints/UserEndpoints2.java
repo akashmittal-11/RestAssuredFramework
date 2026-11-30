@@ -79,6 +79,35 @@ public class UserEndpoints2 {
 		return res;
 	}
 	
+	public static Response createUserWithList(java.util.List<User> payloads) {
+		
+		String post_url = getURL().getString("post_url_createWithList");
+		
+		Response res = given()
+			.contentType(ContentType.JSON)
+			.accept(ContentType.JSON)
+			.body(payloads)
+		
+		.when()
+			.post(post_url);
+		return res;
+	}
+	
+	public static Response createUserWithArray(User[] payloads) {
+		
+		String post_url = getURL().getString("post_url_createWithArray");
+		
+		Response res =  given()
+			.contentType(ContentType.JSON)
+			.accept(ContentType.JSON)
+			.body(payloads)
+			
+		.when()
+			.post(post_url);
+		
+		return res;
+	}
+	
 	
 
 }
