@@ -66,7 +66,6 @@ public class UserTest {
 
 	}
 	
-	
 	@Test(priority=2)
 	void getTestUser() {
 
@@ -78,7 +77,6 @@ public class UserTest {
 		
 		res.then().log().all();
 		logger.info("*********** Fetched User ***********");
-
 	}
 	
 	@Test(priority=3)
@@ -96,9 +94,7 @@ public class UserTest {
 		Response res = UserEndpoints.updateUser(this.userPayloads.getUsername(),userPayloads);
 		Assert.assertEquals(res.getStatusCode(), 200);
 		logger.info("*********** User is updated ***********");
-
 	}
-	
 	
 	@Test(priority = 4)
 	void deleteUser() {
@@ -108,11 +104,9 @@ public class UserTest {
 		Response res = UserEndpoints.deleteUser(this.userPayloads.getUsername());
 		Assert.assertEquals(res.getStatusCode(), 200);
 		logger.info("*********** User is Deleted ***********");
-
 	}
 	
 	List<User> usersList = new ArrayList<User>();
-
 	@Test(priority=5)
 	void createUserWithList() {	
 				
@@ -174,8 +168,7 @@ public class UserTest {
 			
 			Assert.assertEquals(res.getStatusCode(), 200);
 			
-			Assert.assertEquals(res.jsonPath().getString("username"), user.getUsername());
-			
+			Assert.assertEquals(res.jsonPath().getString("username"), user.getUsername());		
 		}
 	}
 	
